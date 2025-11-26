@@ -1,0 +1,91 @@
+@startuml
+skinparam backgroundColor #f9f9f9
+skinparam class {
+    BackgroundColor #ffffff
+    ArrowColor #4B8BF4
+    BorderColor #4B8BF4
+    FontColor #333333
+    FontSize 14
+    AttributeFontColor #555555
+    AttributeFontSize 12
+    StereotypeFontSize 11
+    RoundCorner 20
+    Shadowing false
+}
+skinparam package {
+    BackgroundColor #eef3ff
+    BorderColor #4B8BF4
+    FontColor #333333
+    FontSize 16
+    FontStyle bold
+}
+
+skinparam arrow {
+    Color #4B8BF4
+    Thickness 2
+}
+
+left to right direction
+
+package "IUDIGITAL" {
+
+  class Funcionario {
+    - id : int
+    - tipoIdentificacion : String
+    - numeroIdentificacion : String
+    - nombres : String
+    - apellidos : String
+    - estadoCivil : String
+    - sexo : String
+    - direccion : String
+    - telefono : String
+    - fechaNacimiento : Date
+    - fechaIngreso : Date
+    + getId() : int
+    + setId(int)
+    + getNombres() : String
+    + setNombres(String)
+    + ...
+  }
+
+  interface FuncionarioDAO {
+    + crear(Funcionario)
+    + actualizar(Funcionario)
+    + eliminar(int)
+    + obtenerTodos() : List<Funcionario>
+    + obtenerPorId(int) : Funcionario
+  }
+
+  class FuncionarioDAOImpl {
+    - conexion : Connection
+    + crear(Funcionario)
+    + actualizar(Funcionario)
+    + eliminar(int)
+    + obtenerTodos() : List<Funcionario>
+    + obtenerPorId(int)
+  }
+
+  class DBConnection {
+    + getConnection() : Connection
+  }
+
+  class FuncionarioFrame {
+    - btnNuevo : JButton
+    - tabla : JTable
+    + mostrarDialogoCrear()
+    + cargarDatos()
+  }
+
+  class FuncionarioDialog {
+    - txtNombre : JTextField
+    - txtApellido : JTextField
+    + onSave()
+  }
+
+  FuncionarioDAOImpl ..|> FuncionarioDAO
+  FuncionarioFrame --> FuncionarioDAOImpl
+  FuncionarioDialog --> FuncionarioDAOImpl
+  FuncionarioDAOImpl --> DBConnection
+  FuncionarioDAOImpl --> Funcionario
+}
+@enduml
